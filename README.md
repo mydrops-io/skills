@@ -14,6 +14,18 @@ npx skills add mydrops-io/skills
 
 Then ask your agent "what did I save about onboarding emails?" or "save this research to MyDrops".
 
+## See it work
+
+Claude Code with these skills, on a real library. `/mydrops-find` searches, reads the top matches in full and answers in groups, with a link to each drop:
+
+<p align="center"><img src="docs/images/skills-find.gif" alt="Claude Code runs mydrops-find for design systems and answers in groups, each drop with its link" width="800"></p>
+
+`/mydrops-save` saves a link into the project you name. MyDrops picks the category:
+
+<p align="center"><img src="docs/images/skills-save.png" alt="mydrops-save saves Jakob's Law from Laws of UX into the SaaS project; MyDrops chose the design-inspiration category" width="800"></p>
+
+In Claude Code, the slash command runs a skill directly. When you ask in plain words, the agent picks the skill or the MCP tools itself.
+
 ## Skills
 
 | Skill | Ask it | What it does |

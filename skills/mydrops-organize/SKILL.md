@@ -11,7 +11,7 @@ metadata:
 
 # Organize MyDrops
 
-Change how the person's MyDrops library is organised: projects, categories, tags, archive and Trash. Read first, show what will change, get a yes, then change it and report the counts.
+Change how the person's MyDrops library is organized: projects, categories, tags, archive and Trash. Read first, show what will change, get a yes, then change it and report the counts.
 
 ## 1. Connect to MyDrops
 
@@ -68,7 +68,7 @@ Prefer the gentle change:
 | Set drops' categories | `update_drops` `{ ids, categories: [slugs] }` | `update <id...> --category <slug>` |
 | Add or remove tags | `update_drops` `{ ids, add_tags, remove_tags }` | `update <id...> --add-tag <tag> --remove-tag <tag>` |
 | Archive or unarchive | `update_drops` `{ ids, archived: true }` or `false` | `update <id...> --archive` or `--unarchive` |
-| Favourite or pin | `update_drops` `{ ids, favorite, pinned }` | `update <id...> --favorite`, `--pin` (and `--no-favorite`, `--unpin`) |
+| Favorite or pin | `update_drops` `{ ids, favorite, pinned }` | `update <id...> --favorite`, `--pin` (and `--no-favorite`, `--unpin`) |
 | Move to the Trash | `delete_drops` `{ ids }` | `trash <id...>` |
 | Bring back from the Trash | `delete_drops` `{ ids, restore: true }` | `restore <id...>` |
 

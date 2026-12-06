@@ -52,7 +52,7 @@ Use `search` (CLI: `search "<words>" --category <slug> --project <id> --tag <tag
 - Run several short searches rather than one long one: a synonym, the product, brand or author name, the exact phrase they half remember, and the other language if they save in more than one. Stop at about five.
 - When filtered searches find nothing, drop the filters one at a time, then try `include_archived: true` (CLI: `--archived`).
 - Each result says where it matched (`where`: the title, a page of a file, the text in a picture). A result with `mode: "keyword"` means only exact words match in this library, so try more spellings and synonyms.
-- For browsing rather than a topic ("what did I save this week", "my latest drops", "everything in my Redesign project", "my favourites"), use `list_drops` (CLI: `ls`) with the filters above and `sort`. It returns a page at a time: pass `next_cursor` back as `cursor` (CLI: `--cursor`) only when the person wants more.
+- For browsing rather than a topic ("what did I save this week", "my latest drops", "everything in my Redesign project", "my favorites"), use `list_drops` (CLI: `ls`) with the filters above and `sort`. It returns a page at a time: pass `next_cursor` back as `cursor` (CLI: `--cursor`) only when the person wants more.
 
 ## 4. Read the best ones
 
