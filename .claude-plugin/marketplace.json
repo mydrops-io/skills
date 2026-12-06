@@ -1,0 +1,14 @@
+{
+  "name": "mydrops",
+  "owner": {
+    "name": "MyDrops",
+    "email": "mydrops@ridio.io"
+  },
+  "plugins": [
+    {
+      "name": "mydrops",
+      "source": "./",
+      "description": "Skills that let your agent use your MyDrops library: find what you saved and answer from it with links, save research, links and files into the right category and project, and tidy projects, categories and tags with a preview first."
+    }
+  ]
+}
