@@ -18,6 +18,26 @@ It only reads. It never adds, moves or deletes anything.
 - "What's in my Redesign project?"
 - "Which screenshots did I save from the pricing pages?"
 
+## Recipes
+
+Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.md). MyDrops runs every recipe in its tests before each release; a recipe without a test is not published.
+
+### find
+
+"What did I save about...": reads the library's categories and projects, searches with your key words (other words if it misses), then reads the best matches in full.
+
+### look-back
+
+"What did I save this week?": lists the week, every page of it, groups it by category and names what you haven't opened yet.
+
+### whats-new
+
+"Anything new?": lists what was saved or changed since the last check, and keeps the point it reached for next time, so nothing is missed or counted twice.
+
+### related
+
+"What else did I save like this?": the drops nearest in meaning to one drop. If MyDrops hasn't read that drop yet, it searches by its title instead.
+
 ## Install
 
 ```bash

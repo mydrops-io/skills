@@ -2,7 +2,7 @@
   "name": "mydrops",
   "displayName": "MyDrops",
   "description": "Skills that let your agent use your MyDrops library: find what you saved and answer from it with links, save research, links and files into the right category and project, and tidy projects, categories and tags with a preview first.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "MyDrops",
     "url": "https://mydrops.io"

@@ -17,6 +17,22 @@ It saves only when you ask, or when you say yes to its offer.
 - "Save these three links to my Trip to Japan project."
 - "Save the PDF in my downloads folder to MyDrops, under Finance."
 
+## Recipes
+
+Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.md). MyDrops runs every recipe in its tests before each release; a recipe without a test is not published.
+
+### save
+
+"Save this link to my Pricing project": saves the link into the project you named, with a key that makes a retry safe.
+
+### save-batch
+
+"Save these": several links in one call, each with its own key. A link already in your library is answered as a duplicate, with your project and tags added to it.
+
+### write-back
+
+"Save what you learned": checks the subject isn't saved yet, saves one note with a title you would search for, then checks a search finds it. The [AGENTS.md snippet](../../docs/agents-md-snippet.md) asks coding agents to do this after each task.
+
 ## Install
 
 ```bash

@@ -34,6 +34,12 @@ In Claude Code, the slash command runs a skill directly. When you ask in plain w
 | [`mydrops-save`](skills/mydrops-save/) | "Save this to MyDrops", "file this research", "put this in my Pricing project" | Saves research, an answer, a link or a file as a drop, in your own category and project, with tags and a title you can search for. |
 | [`mydrops-organize`](skills/mydrops-organize/) | "Clean up my MyDrops", "make a project for...", "merge these tags" | Makes and changes projects, categories and tags, moves, archives and trashes drops in bulk, always with a preview and your yes first. |
 
+Each skill's recipes (the exact calls it makes, such as find, look back on a week or save what you learned) are listed in its README. MyDrops runs every recipe in its tests before each release.
+
+## Tell your coding agent to save what it learns
+
+Paste [this block](docs/agents-md-snippet.md) into your repository's `AGENTS.md` or `CLAUDE.md`. Your coding agent then searches MyDrops before a task and saves what it learned after it, so the next agent, in any tool, starts from there.
+
 ## Install
 
 | You want | Run |
@@ -68,7 +74,7 @@ The skills talk to MyDrops only, and only to the workspace you connected. They n
 
 ## Contributing
 
-See [CONTRIBUTING](https://github.com/mydrops-io/.github/blob/main/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Each skill lives in `skills/mydrops-<task>/` with a `SKILL.md` and a `README.md`; `node --test scripts/check.test.mjs && node scripts/check.mjs` checks them. Questions: mydrops@ridio.io.
+See [CONTRIBUTING](https://github.com/mydrops-io/.github/blob/main/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Each skill lives in `skills/mydrops-<task>/` with a `SKILL.md` and a `README.md`; `node --test scripts/check.test.mjs scripts/recipes.test.mjs && node scripts/check.mjs` checks them. Questions: mydrops@ridio.io.
 
 ## License
 

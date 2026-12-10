@@ -5,7 +5,7 @@ Ask your agent to tidy your MyDrops library. It reads what is there, shows you w
 - **Projects:** make one for a topic and fill it with the drops that belong, rename one, or delete one (its drops stay in your library).
 - **Categories:** make, rename or describe one, so MyDrops files new drops there better, or delete one (its drops move to Other).
 - **Tags:** add, remove, rename or merge them across many drops at once.
-- **Archive and Trash:** archive old drops, which keeps them searchable, or move drops to the Trash, where they stay for 30 days and can be brought back.
+- **Trash:** move drops to the Trash, and bring them back for as long as your plan keeps them there.
 
 Before any change to more than one drop, it shows the counts and a few examples, and says how to undo it. Afterwards it tells you what changed, in numbers.
 
@@ -15,7 +15,7 @@ Before any change to more than one drop, it shows the counts and a few examples,
 - "Make a project for the kitchen renovation and put the right drops in it."
 - "Move everything tagged figma into my Design category."
 - "Merge the tags ai and artificial-intelligence."
-- "Archive everything I saved before June."
+- "Trash everything I saved before June."
 - "Delete the Old ideas project."
 
 ## Install

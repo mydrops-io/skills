@@ -84,6 +84,37 @@ describe("checkRepo", () => {
   });
 });
 
+describe("checkRepo and the recipes", () => {
+  const find = (body) => skill("mydrops-find") + body;
+  const files = (body) => ({ "README.md": readme("mydrops-find"), "skills/mydrops-find/SKILL.md": find(body), "skills/mydrops-find/README.md": "x" });
+
+  it("reports a recipe step that names a tool MyDrops does not have", () => {
+    const dir = repo(files("<!-- recipe: find -->\n1. `find_by_url` `{}`\n<!-- /recipe -->\n"));
+    assert.match(checkRepo(dir).join("\n"), /mydrops-find\/find step 1: no tool "find_by_url"/);
+  });
+
+  it("requires recipes.json once a skill has a recipe, and passes when it is current", () => {
+    const dir = repo(files("<!-- recipe: find -->\n1. `search` `{\"query\": \"<words>\"}`\n<!-- /recipe -->\n"));
+    assert.match(checkRepo(dir).join("\n"), /recipes\.json is missing/);
+    const recipes = [{ skill: "mydrops-find", name: "find", steps: [{ tool: "search", args: { query: "<words>" }, cli: null }] }];
+    writeFileSync(path.join(dir, "recipes.json"), `${JSON.stringify({ recipes }, null, 2)}\n`);
+    assert.deepEqual(checkRepo(dir), []);
+  });
+});
+
+describe("checkRepo and the AGENTS.md snippet", () => {
+  const files = (snippet) => ({ "README.md": readme("mydrops-find"), "skills/mydrops-find/SKILL.md": skill("mydrops-find"), "skills/mydrops-find/README.md": "x", "docs/agents-md-snippet.md": snippet });
+
+  it("passes a snippet that names only skills in this repository", () => {
+    assert.deepEqual(checkRepo(repo(files("Run `npx skills add mydrops-io/skills`, or `npx -y mydrops-mcp`. Use `mydrops-find` first.\n"))), []);
+  });
+
+  it("names a skill the snippet mentions that this repository does not have", () => {
+    const out = checkRepo(repo(files("Use `mydrops-find`, then `mydrops-remember`.\n"))).join("\n");
+    assert.match(out, /docs\/agents-md-snippet\.md: names mydrops-remember, which is not a skill here/);
+  });
+});
+
 describe("skillNames", () => {
   it("reads the skill names in a repository tree, once each", () => {
     const tree = ["README.md", "mydrops/SKILL.md", "skills/mydrops/SKILL.md", ".agents/skills/mydrops/SKILL.md", "skills/mydrops/references/a.md", "skills/other/SKILL.md"];

@@ -5,10 +5,14 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { recipeProblems } from "./recipes.mjs";
+
 const MAX_DESCRIPTION = 1024;
 // Names no skill here may use: a generic name would replace another MyDrops skill of that name.
 const RESERVED = new Set(["mydrops"]);
 const PREFIX = "mydrops-";
+// Names with the prefix that are not skills: the GitHub org and the MCP package.
+const NOT_SKILLS = new Set(["mydrops-io", "mydrops-mcp"]);
 
 /** A one-line YAML scalar without its quotes ('' inside single quotes is one '). */
 function scalar(raw) {
@@ -87,6 +91,13 @@ export function checkRepo(dir, { taken = {} } = {}) {
     if (!fm.version) problems.push(`${name}: no metadata.version`);
     if (!existsSync(path.join(skillsDir, name, "README.md"))) problems.push(`${name}: no README.md`);
     if (!rootReadme.includes(`skills/${name}/`)) problems.push(`${name}: not listed in the root README`);
+  }
+  problems.push(...recipeProblems(dir, { lock: true }));
+  // The snippet people paste into AGENTS.md or CLAUDE.md names skills; each must be one here.
+  const snippet = path.join(dir, "docs", "agents-md-snippet.md");
+  if (existsSync(snippet)) {
+    const named = new Set(readFileSync(snippet, "utf8").match(/\bmydrops-[a-z]+(?:-[a-z]+)*\b/g) ?? []);
+    for (const name of named) if (!skills.includes(name) && !NOT_SKILLS.has(name)) problems.push(`docs/agents-md-snippet.md: names ${name}, which is not a skill here`);
   }
   for (const f of markdownFiles(dir)) if (readFileSync(path.join(dir, f), "utf8").includes("—")) problems.push(`${f}: em dash`);
   return problems;

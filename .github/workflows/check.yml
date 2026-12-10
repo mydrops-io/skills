@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test scripts/check.test.mjs
+      - run: node --test scripts/check.test.mjs scripts/recipes.test.mjs
       - run: node scripts/check.mjs --against mydrops-io/mcp
         env:
           GITHUB_TOKEN: ${{ github.token }}

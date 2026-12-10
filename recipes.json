@@ -1,0 +1,194 @@
+{
+  "recipes": [
+    {
+      "skill": "mydrops-find",
+      "name": "find",
+      "steps": [
+        {
+          "tool": "get_library",
+          "args": {},
+          "cli": "library --json"
+        },
+        {
+          "tool": "search",
+          "args": {
+            "query": "<the person's key words>",
+            "limit": 10
+          },
+          "cli": "search \"<the person's key words>\" --limit 10 --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the best result>"
+          },
+          "cli": "get <id of the best result> --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "look-back",
+      "steps": [
+        {
+          "tool": "get_library",
+          "args": {},
+          "cli": "library --json"
+        },
+        {
+          "tool": "list_drops",
+          "args": {
+            "saved_after": "<7 days ago, YYYY-MM-DD>",
+            "limit": 50
+          },
+          "cli": "ls --after <7 days ago, YYYY-MM-DD> --limit 50 --json"
+        },
+        {
+          "tool": "list_drops",
+          "args": {
+            "saved_after": "<7 days ago, YYYY-MM-DD>",
+            "limit": 50,
+            "cursor": "<next_cursor from the last page>"
+          },
+          "cli": "ls --after <7 days ago, YYYY-MM-DD> --limit 50 --cursor <next_cursor from the last page> --json"
+        },
+        {
+          "tool": "list_drops",
+          "args": {
+            "saved_after": "<7 days ago, YYYY-MM-DD>",
+            "unread": true,
+            "limit": 50
+          },
+          "cli": "ls --after <7 days ago, YYYY-MM-DD> --unread --limit 50 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "whats-new",
+      "steps": [
+        {
+          "tool": "list_drops",
+          "args": {
+            "changed_since": "<changed_until from your last check>",
+            "sort": "updated_desc",
+            "limit": 50
+          },
+          "cli": "ls --changed-since <changed_until from your last check> --sort updated_desc --limit 50 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "related",
+      "steps": [
+        {
+          "tool": "related",
+          "args": {
+            "id": "<id of the drop>",
+            "limit": 8
+          },
+          "cli": "related <id of the drop> --limit 8 --json"
+        },
+        {
+          "tool": "search",
+          "args": {
+            "query": "<words from the drop's title>",
+            "limit": 8
+          },
+          "cli": "search \"<words from the drop's title>\" --limit 8 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-save",
+      "name": "save",
+      "steps": [
+        {
+          "tool": "get_library",
+          "args": {},
+          "cli": "library --json"
+        },
+        {
+          "tool": "save",
+          "args": {
+            "url": "<the link>",
+            "project": "<the project the person named, its id when it exists>",
+            "idempotency_key": "<a new key for this item>"
+          },
+          "cli": "save <the link> --project <the project the person named, its id when it exists> --idempotency-key <a new key for this item> --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<the saved drop's id, once read_expected_by has passed>"
+          },
+          "cli": "get <the saved drop's id, once read_expected_by has passed> --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-save",
+      "name": "save-batch",
+      "steps": [
+        {
+          "tool": "save",
+          "args": {
+            "items": [
+              {
+                "url": "<the first link>",
+                "idempotency_key": "<a new key for the first link>"
+              },
+              {
+                "url": "<the next link>",
+                "idempotency_key": "<a new key for the next link>"
+              }
+            ]
+          },
+          "cli": null
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-save",
+      "name": "write-back",
+      "steps": [
+        {
+          "tool": "get_library",
+          "args": {},
+          "cli": "library --json"
+        },
+        {
+          "tool": "search",
+          "args": {
+            "query": "<the subject in 1 to 5 words>",
+            "limit": 5
+          },
+          "cli": "search \"<the subject in 1 to 5 words>\" --limit 5 --json"
+        },
+        {
+          "tool": "save",
+          "args": {
+            "text": "<what you learned, as Markdown, with its sources>",
+            "title": "<the subject and what it is>",
+            "project": "<the project: the one the person named, or the repository's name>",
+            "tags": [
+              "<the subject, as a tag>",
+              "<the kind of thing, such as how-to or decision>"
+            ],
+            "idempotency_key": "<a new key for this item>"
+          },
+          "cli": "save --text-file <a temporary file holding the Markdown> --title \"<the subject and what it is>\" --project <the project: the one the person named, or the repository's name> --tag <the subject, as a tag> --tag <the kind of thing, such as how-to or decision> --idempotency-key <a new key for this item> --json"
+        },
+        {
+          "tool": "search",
+          "args": {
+            "query": "<the subject in 1 to 5 words>",
+            "limit": 5
+          },
+          "cli": "search \"<the subject in 1 to 5 words>\" --limit 5 --json"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ description: 'Save research, an answer, notes, a link or a local file to MyDrops
 license: MIT
 metadata:
   author: mydrops
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://mydrops.io
   source: https://github.com/mydrops-io/skills
 ---
@@ -14,6 +14,8 @@ metadata:
 Save what the person asked for as a drop in their MyDrops library, filed where they will look for it, and give them the link.
 
 Save only when the person asks, or says yes to your offer. At the end of a piece of research you may offer once, in one line ("Save this to MyDrops?"). Never save without a yes.
+
+The other MyDrops skills: `mydrops-find` finds and reads what is saved, and `mydrops-organize` tidies projects, categories and tags. To change something already saved, update that drop (section 2, "Save what you learned", step 2) rather than saving it twice.
 
 ## 1. Connect to MyDrops
 
@@ -30,16 +32,49 @@ Save only when the person asks, or says yes to your offer. At the end of a piece
 
 **One workspace per connection.** A drop is saved into the workspace the connection belongs to. `get_library` says which; name it in your answer when the person has more than one.
 
-## 2. Decide what kind of drop it is
+## 2. Pick the recipe
+
+Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. Fill in each `<...>` from what the person said or from an earlier step's answer. With the CLI, run each line as `npx -y mydrops@latest <line>`. The sections after this one say how to choose the category, project, tags and title, and how to write the text.
+
+**Save a link** ("save this to MyDrops", "put this in my Pricing project"):
+
+<!-- recipe: save -->
+1. `get_library` `{}` (CLI: `library --json`) for the projects, categories and tags.
+2. `save` `{"url": "<the link>", "project": "<the project the person named, its id when it exists>", "idempotency_key": "<a new key for this item>"}` (CLI: `save <the link> --project <the project the person named, its id when it exists> --idempotency-key <a new key for this item> --json`). Leave `project` out when the person named none. Add `category`, `tags` and `note` only when you have them (section 4).
+3. Only when the answer's `read_status` is `pending`: `fetch` `{"id": "<the saved drop's id, once read_expected_by has passed>"}` (CLI: `get <the saved drop's id, once read_expected_by has passed> --json`), and report its `metadata.read_status` (section 7).
+<!-- /recipe -->
+
+If the save fails or times out, send the same call again with the same key: it cannot save twice. A save answers `read_status`: `pending` means MyDrops is still reading the link, and `read_expected_by` and `read_check` say when to look again and how. Don't wait in silence and don't save again: report the save, then look once the time has passed, or tell the person it is still being read.
+
+**Save several links** ("save these", a list of sources):
+
+<!-- recipe: save-batch -->
+1. `save` `{"items": [{"url": "<the first link>", "idempotency_key": "<a new key for the first link>"}, {"url": "<the next link>", "idempotency_key": "<a new key for the next link>"}]}` (CLI: one `save <link> --idempotency-key <key> --json` per link). One item per link, up to 20 a call, each with its own key and the same `project` and `tags` when the person gave them.
+<!-- /recipe -->
+
+The answer has `saved`, `failed` and one result per item, in order. An item with `created: false` and `duplicate_of` was already in the library: MyDrops added the project and tags you sent to that drop (`applied`) and changed nothing else.
+
+**Save what you learned** (at the end of a task, when the person asked you to keep notes in MyDrops, or said yes to "Save what I learned to MyDrops?"):
+
+<!-- recipe: write-back -->
+1. `get_library` `{}` (CLI: `library --json`).
+2. `search` `{"query": "<the subject in 1 to 5 words>", "limit": 5}` (CLI: `search "<the subject in 1 to 5 words>" --limit 5 --json`). If a note on this subject is already there, add what you learned to it instead of saving a second one: `fetch` it, then `update_drops` with its id and the whole new `note`, and stop here.
+3. `save` `{"text": "<what you learned, as Markdown, with its sources>", "title": "<the subject and what it is>", "project": "<the project: the one the person named, or the repository's name>", "tags": ["<the subject, as a tag>", "<the kind of thing, such as how-to or decision>"], "idempotency_key": "<a new key for this item>"}` (CLI: `save --text-file <a temporary file holding the Markdown> --title "<the subject and what it is>" --project <the project: the one the person named, or the repository's name> --tag <the subject, as a tag> --tag <the kind of thing, such as how-to or decision> --idempotency-key <a new key for this item> --json`, then delete the file; long text never goes on the command line).
+4. `search` `{"query": "<the subject in 1 to 5 words>", "limit": 5}` (CLI: `search "<the subject in 1 to 5 words>" --limit 5 --json`): the new drop should come first. If it doesn't, give it a title with the words someone would search for.
+<!-- /recipe -->
+
+Write what you learned so the next agent can act on it: the finding first, then why, then the sources (section 5). Never put a secret in it.
+
+## 3. Decide what kind of drop it is
 
 | The person wants to save | Send |
 | --- | --- |
-| Research, an answer, a summary, notes | `text` (step 4), with a title |
+| Research, an answer, a summary, notes | `text` (section 5), with a title |
 | A web page, a post, a video | `url`. MyDrops reads the page itself |
-| Several links | one `save` per link |
-| A file on this computer | `upload_file`, then `save` with the `upload_id` (step 5) |
+| Several links | one `save` with `items`, one item per link |
+| A file on this computer | `upload_file`, then `save` with the `upload_id` (section 6) |
 
-## 3. Choose where it goes
+## 4. Choose where it goes
 
 Call `get_library` first (CLI: `library`). It lists the library's categories, projects and most used tags. File the drop with them, not with names you make up.
 
@@ -49,7 +84,7 @@ Call `get_library` first (CLI: `library`). It lists the library's categories, pr
 - **Title.** What the person would type to find it again: the subject and what it is, for example "Postgres connection pooling options compared". Never "Research results" or "Notes". For a link, leave the title to MyDrops unless the person gave one.
 - **Note.** Optional: one line on why it was saved, when the person said why.
 
-## 4. Write research as clean Markdown
+## 5. Write research as clean Markdown
 
 For research, an answer or notes, write the text you save like this:
 
@@ -69,9 +104,9 @@ Saved on 06/12/2026 from a conversation with <the agent's name>.
 - Keep what the conversation found, in plain sentences. Leave out chat filler ("Sure, here is...").
 - Every source as a Markdown link. The date line as DD/MM/YYYY.
 - Never save secrets: no API keys, passwords, tokens or private keys, even if they were in the conversation.
-- Up to 4,000 characters the text becomes the drop's note. Longer text (up to 1 MB) is saved as a Markdown file named after the title. Both are searchable.
+- Up to 100,000 characters the text becomes the drop's note. Longer text (up to 1 MB) is saved as a Markdown file named after the title. Both are searchable. With a link or a file, the note holds up to 4,000 characters.
 
-## 5. Save it
+## 6. Save it
 
 Give every save an `idempotency_key` (8 to 255 characters), for example `save-` plus today's date plus a short hash of the URL or text. If a save fails or times out, retry with the same key, so the retry cannot save twice. A new item always gets a new key.
 
@@ -101,7 +136,7 @@ Add `--idempotency-key <key>` to every CLI save, made the same way as above, and
 - A link: `save "<url>" --category <slug> --project "<id or name>" --tag <tag> --idempotency-key <key> --json`.
 - A file: `save --file "<path>" --title "<title>" --category <slug> --project "<id or name>" --idempotency-key <key> --json`. It uploads the file for you, in parts when it is large. Through MCP, upload_file takes files up to 64 MB; for a larger one, use the CLI.
 
-## 6. Report back
+## 7. Report back
 
 In one or two lines, give:
 
@@ -109,9 +144,9 @@ In one or two lines, give:
 - the category, the project and the tags it was filed with. When `filed.by` is `mydrops`, say MyDrops chose them;
 - the workspace, if the person has more than one.
 
-When the answer has `created: false`, the link was already in the library: say so, with the date it was first saved (DD/MM/YYYY) and its link. Nothing new was added. When the drop's `status` is `new`, MyDrops is still reading it, and its title and filing fill in within a minute or so.
+When the answer has `created: false`, the link was already in the library: say so, with the date it was first saved (DD/MM/YYYY) and its link. Nothing new was added. When `read_status` is `pending`, MyDrops is still reading it: its title and filing fill in within a minute or so (`read_expected_by`). Once it is read, say plainly when the read was not full: `partial` (cut short), `paywalled` (only the start was readable), `redirected` (the link now opens `final_url`, another site), `parked` (a parked or for-sale domain: nothing to keep, offer to delete it) or `failed`.
 
-## 7. If something fails
+## 8. If something fails
 
 - `insufficient_scope`: this connection can only read. Tell the person, and how to reconnect with write access: remove and add MyDrops again in their agent and allow it to add and edit; for the CLI, run `npx -y mydrops@latest login` again; for a key, make a new key with read and write in Settings > Agents.
 - `limit_reached` (CLI exit 3): a plan limit, such as the number of drops or the storage. Tell the person the error's message as it is, including where the workspace owner can upgrade. Never retry.
@@ -120,9 +155,9 @@ When the answer has `created: false`, the link was already in the library: say s
 - `idempotency_conflict`: the key was already used for something else. Make a new key for this item.
 - `idempotency_in_progress` or `rate_limited`: wait a few seconds (or the seconds it gives), then retry once with the same key.
 - `key_limit_reached`: the key's own daily limit. It resets tomorrow, or the person can raise it in Settings > Agents.
-- `unauthorized`: the connection was revoked or expired. Ask the person to connect again as in step 1.
+- `unauthorized`: the connection was revoked or expired. Ask the person to connect again as in section 1.
 
-## 8. Next steps
+## 9. Next steps
 
 Offer one, in a line:
 
