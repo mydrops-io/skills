@@ -50,7 +50,7 @@ npx -y mydrops@latest init
 A MyDrops account, and one of:
 
 - the MyDrops MCP server, `https://mydrops.io/mcp`, connected in your agent with permission to add and edit;
-- or the `mydrops` CLI, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
+- or the `mydrops` CLI, 0.6.1 or later, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
 
 If your connection can only read, the skill tells you and says how to reconnect with write access.
 

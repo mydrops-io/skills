@@ -22,13 +22,17 @@ It only reads. It never adds, moves or deletes anything.
 
 Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.md). MyDrops runs every recipe in its tests before each release; a recipe without a test is not published.
 
+### start
+
+"Start here", the first call in a conversation: who you are, the projects you save into, what you saved in each of the last four weeks, your tools, languages and taste, then the library's categories and projects. A draft profile is used as a hint, never stated as fact.
+
 ### find
 
 "What did I save about...": reads the library's categories and projects, searches with your key words (other words if it misses), then reads the best matches in full.
 
 ### look-back
 
-"What did I save this week?": lists the week, every page of it, groups it by category and names what you haven't opened yet.
+"What did I save this week?": the week in themes in one call, each with how many and the newest titles, plus how many you haven't opened yet; lists a whole theme only when you want it.
 
 ### whats-new
 
@@ -55,7 +59,7 @@ npx -y mydrops@latest init
 A MyDrops account, and one of:
 
 - the MyDrops MCP server, `https://mydrops.io/mcp`, connected in your agent;
-- or the `mydrops` CLI, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
+- or the `mydrops` CLI, 0.6.1 or later, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
 
 A read-only connection is enough for this skill.
 

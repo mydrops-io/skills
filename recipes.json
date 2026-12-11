@@ -2,6 +2,22 @@
   "recipes": [
     {
       "skill": "mydrops-find",
+      "name": "start",
+      "steps": [
+        {
+          "tool": "get_profile",
+          "args": {},
+          "cli": "profile --json"
+        },
+        {
+          "tool": "get_library",
+          "args": {},
+          "cli": "library --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
       "name": "find",
       "steps": [
         {
@@ -31,35 +47,22 @@
       "name": "look-back",
       "steps": [
         {
-          "tool": "get_library",
-          "args": {},
-          "cli": "library --json"
+          "tool": "digest",
+          "args": {
+            "period": "week"
+          },
+          "cli": "digest --period week --json"
         },
         {
           "tool": "list_drops",
           "args": {
-            "saved_after": "<7 days ago, YYYY-MM-DD>",
+            "saved_after": "<the theme's list_drops.saved_after>",
+            "saved_before": "<the theme's list_drops.saved_before>",
+            "category": "<the theme's list_drops.category>",
+            "source": "<the theme's list_drops.source>",
             "limit": 50
           },
-          "cli": "ls --after <7 days ago, YYYY-MM-DD> --limit 50 --json"
-        },
-        {
-          "tool": "list_drops",
-          "args": {
-            "saved_after": "<7 days ago, YYYY-MM-DD>",
-            "limit": 50,
-            "cursor": "<next_cursor from the last page>"
-          },
-          "cli": "ls --after <7 days ago, YYYY-MM-DD> --limit 50 --cursor <next_cursor from the last page> --json"
-        },
-        {
-          "tool": "list_drops",
-          "args": {
-            "saved_after": "<7 days ago, YYYY-MM-DD>",
-            "unread": true,
-            "limit": 50
-          },
-          "cli": "ls --after <7 days ago, YYYY-MM-DD> --unread --limit 50 --json"
+          "cli": "ls --after <the theme's list_drops.saved_after> --before <the theme's list_drops.saved_before> --category <the theme's list_drops.category> --source <the theme's list_drops.source> --limit 50 --json"
         }
       ]
     },
@@ -187,6 +190,178 @@
             "limit": 5
           },
           "cli": "search \"<the subject in 1 to 5 words>\" --limit 5 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "use",
+      "steps": [
+        {
+          "tool": "list_drops",
+          "args": {
+            "role": "any"
+          },
+          "cli": "ls --role any --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the instruction or skill that fits the task>"
+          },
+          "cli": "get <id of the instruction or skill that fits the task> --json"
+        },
+        {
+          "tool": "history",
+          "args": {
+            "id": "<the same id>",
+            "limit": 5
+          },
+          "cli": "log <the same id> --limit 5 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "edit",
+      "steps": [
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop>",
+            "raw": true
+          },
+          "cli": "pull <id of the drop> <a local file>"
+        },
+        {
+          "tool": "edit_drop",
+          "args": {
+            "id": "<id of the drop>",
+            "base_revision": "<metadata.revision from step 1>",
+            "edits": [
+              {
+                "old_text": "<the exact text to change, copied from step 1>",
+                "new_text": "<what it becomes>"
+              }
+            ],
+            "message": "<what changed, in one line>",
+            "idempotency_key": "<a new key for this edit>"
+          },
+          "cli": "push <a local file> -m \"<what changed, in one line>\""
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "rewrite",
+      "steps": [
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop>",
+            "raw": true
+          },
+          "cli": "pull <id of the drop> <a local file>"
+        },
+        {
+          "tool": "edit_drop",
+          "args": {
+            "id": "<id of the drop>",
+            "base_revision": "<metadata.revision from step 1>",
+            "base_sha256": "<metadata.sha256 from step 1>",
+            "text": "<the whole new text>",
+            "message": "<what changed, in one line>",
+            "idempotency_key": "<a new key for this rewrite>"
+          },
+          "cli": "push <a local file> -m \"<what changed, in one line>\""
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "merge",
+      "steps": [
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop>",
+            "raw": true
+          },
+          "cli": "pull <id of the drop> <a local file> --merge"
+        },
+        {
+          "tool": "edit_drop",
+          "args": {
+            "id": "<id of the drop>",
+            "base_revision": "<current.revision from the conflict>",
+            "edits": [
+              {
+                "old_text": "<the text your change goes into, copied from step 1>",
+                "new_text": "<that text with your change>"
+              }
+            ],
+            "message": "<what changed, in one line>",
+            "idempotency_key": "<a new key for the merged edit>"
+          },
+          "cli": "push <a local file> -m \"<what changed, in one line>\""
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "history",
+      "steps": [
+        {
+          "tool": "history",
+          "args": {
+            "id": "<id of the drop>",
+            "limit": 20
+          },
+          "cli": "log <id of the drop> --limit 20 --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop>",
+            "revision": "<the revision to look at>",
+            "raw": true
+          },
+          "cli": "get <id of the drop> --revision <the revision to look at> --raw --json"
+        },
+        {
+          "tool": "restore_revision",
+          "args": {
+            "id": "<id of the drop>",
+            "revision": "<the revision to bring back>",
+            "message": "<why, in one line>"
+          },
+          "cli": "restore <id of the drop> --revision <the revision to bring back> -m \"<why, in one line>\" --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-sync",
+      "name": "replace",
+      "steps": [
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop it updates>",
+            "raw": true
+          },
+          "cli": "get <id of the drop it updates> --raw --json"
+        },
+        {
+          "tool": "save",
+          "args": {
+            "text": "<the whole new text>",
+            "title": "<the drop's title>",
+            "replaces": "<id of the drop it updates>",
+            "base_revision": "<metadata.revision from step 1>",
+            "base_sha256": "<metadata.sha256 from step 1>",
+            "idempotency_key": "<a new key for this save>"
+          },
+          "cli": "save --text-file <a local file> --replaces <id of the drop it updates> --base-revision <metadata.revision from step 1> --json"
         }
       ]
     }

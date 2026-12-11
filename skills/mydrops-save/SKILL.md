@@ -4,7 +4,7 @@ description: 'Save research, an answer, notes, a link or a local file to MyDrops
 license: MIT
 metadata:
   author: mydrops
-  version: "0.2.0"
+  version: "0.3.1"
   homepage: https://mydrops.io
   source: https://github.com/mydrops-io/skills
 ---
@@ -15,7 +15,7 @@ Save what the person asked for as a drop in their MyDrops library, filed where t
 
 Save only when the person asks, or says yes to your offer. At the end of a piece of research you may offer once, in one line ("Save this to MyDrops?"). Never save without a yes.
 
-The other MyDrops skills: `mydrops-find` finds and reads what is saved, and `mydrops-organize` tidies projects, categories and tags. To change something already saved, update that drop (section 2, "Save what you learned", step 2) rather than saving it twice.
+The other MyDrops skills: `mydrops-find` finds and reads what is saved, `mydrops-sync` changes a drop that is already there (a skill, a checklist, notes) and pushes it back, and `mydrops-organize` tidies projects, categories and tags. To change something already saved, use `mydrops-sync`, not a second save.
 
 ## 1. Connect to MyDrops
 
@@ -34,7 +34,7 @@ The other MyDrops skills: `mydrops-find` finds and reads what is saved, and `myd
 
 ## 2. Pick the recipe
 
-Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. Fill in each `<...>` from what the person said or from an earlier step's answer. With the CLI, run each line as `npx -y mydrops@latest <line>`. The sections after this one say how to choose the category, project, tags and title, and how to write the text.
+Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. The CLI lines need mydrops 0.6.1 or later, which `npx -y mydrops@latest` runs. Fill in each `<...>` from what the person said or from an earlier step's answer. With the CLI, run each line as `npx -y mydrops@latest <line>`. The sections after this one say how to choose the category, project, tags and title, and how to write the text.
 
 **Save a link** ("save this to MyDrops", "put this in my Pricing project"):
 
@@ -58,7 +58,7 @@ The answer has `saved`, `failed` and one result per item, in order. An item with
 
 <!-- recipe: write-back -->
 1. `get_library` `{}` (CLI: `library --json`).
-2. `search` `{"query": "<the subject in 1 to 5 words>", "limit": 5}` (CLI: `search "<the subject in 1 to 5 words>" --limit 5 --json`). If a note on this subject is already there, add what you learned to it instead of saving a second one: `fetch` it, then `update_drops` with its id and the whole new `note`, and stop here.
+2. `search` `{"query": "<the subject in 1 to 5 words>", "limit": 5}` (CLI: `search "<the subject in 1 to 5 words>" --limit 5 --json`). If a drop on this subject is already there, add what you learned to it with the `mydrops-sync` skill's edit recipe instead of saving a second one, and stop here.
 3. `save` `{"text": "<what you learned, as Markdown, with its sources>", "title": "<the subject and what it is>", "project": "<the project: the one the person named, or the repository's name>", "tags": ["<the subject, as a tag>", "<the kind of thing, such as how-to or decision>"], "idempotency_key": "<a new key for this item>"}` (CLI: `save --text-file <a temporary file holding the Markdown> --title "<the subject and what it is>" --project <the project: the one the person named, or the repository's name> --tag <the subject, as a tag> --tag <the kind of thing, such as how-to or decision> --idempotency-key <a new key for this item> --json`, then delete the file; long text never goes on the command line).
 4. `search` `{"query": "<the subject in 1 to 5 words>", "limit": 5}` (CLI: `search "<the subject in 1 to 5 words>" --limit 5 --json`): the new drop should come first. If it doesn't, give it a title with the words someone would search for.
 <!-- /recipe -->

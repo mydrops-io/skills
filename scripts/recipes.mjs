@@ -92,6 +92,7 @@ export function placeholders(value, out = []) {
 export const MYDROPS_TOOLS = [
   "search", "fetch", "list_drops", "related", "get_library", "save", "upload_file", "update_drops",
   "delete_drops", "manage_projects", "manage_categories", "list_colors", "create_color", "list_views",
+  "edit_drop", "history", "restore_revision", "get_profile", "digest",
 ];
 
 const lockText = (recipes) => `${JSON.stringify({ recipes }, null, 2)}\n`;

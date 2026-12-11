@@ -32,7 +32,8 @@ In Claude Code, the slash command runs a skill directly. When you ask in plain w
 | --- | --- | --- |
 | [`mydrops-find`](skills/mydrops-find/) | "What did I save about...", "find that post I saved", "check my MyDrops" | Searches your library, reads the drops that match and answers from them, with a link to each one. Read only. |
 | [`mydrops-save`](skills/mydrops-save/) | "Save this to MyDrops", "file this research", "put this in my Pricing project" | Saves research, an answer, a link or a file as a drop, in your own category and project, with tags and a title you can search for. |
-| [`mydrops-organize`](skills/mydrops-organize/) | "Clean up my MyDrops", "make a project for...", "merge these tags" | Makes and changes projects, categories and tags, moves, archives and trashes drops in bulk, always with a preview and your yes first. |
+| [`mydrops-organize`](skills/mydrops-organize/) | "Clean up my MyDrops", "make a project for...", "merge these tags" | Makes and changes projects, categories and tags, and moves and trashes drops in bulk, always with a preview and your yes first. |
+| [`mydrops-sync`](skills/mydrops-sync/) | "Update my skill and sync it back", "what changed in this drop?", "bring back the old version" | Edits a drop that is already saved and pushes it back without overwriting anyone else's change, merging when two agents edit at once. Shows the history and restores old versions. |
 
 Each skill's recipes (the exact calls it makes, such as find, look back on a week or save what you learned) are listed in its README. MyDrops runs every recipe in its tests before each release.
 
