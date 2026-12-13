@@ -4,7 +4,7 @@ description: 'Save research, an answer, notes, a link or a local file to MyDrops
 license: MIT
 metadata:
   author: mydrops
-  version: "0.3.1"
+  version: "0.4.0"
   homepage: https://mydrops.io
   source: https://github.com/mydrops-io/skills
 ---
@@ -28,13 +28,13 @@ The other MyDrops skills: `mydrops-find` finds and reads what is saved, `mydrops
 - run `npx -y mydrops@latest init` in their own terminal. It signs them in through the browser, installs these skills and adds the MyDrops MCP server to the agents it finds;
 - or add `https://mydrops.io/mcp` as an MCP server (a custom connector in ChatGPT or Claude) in their agent, and sign in when it asks, allowing it to add and edit.
 
-**Keys.** Never ask the person to paste an API key into the chat, never put a key on a command line, and never print one. MyDrops keys start with `mdk_`. Someone who prefers a key makes it in MyDrops under Settings > Agents, with read and write access, then sets it as `MYDROPS_API_KEY` in their own environment, or runs `npx -y mydrops@latest login --key` in their own terminal and pastes it there. If a key shows up in the chat or in any output, tell them to revoke it in Settings > Agents and make a new one.
+**Keys.** Never ask the person to paste an API key into the chat, never put a key on a command line, and never print one. MyDrops keys start with `mdk_`. Someone who prefers a key makes it in MyDrops under Settings > AI apps, with read and write access, then sets it as `MYDROPS_API_KEY` in their own environment, or runs `npx -y mydrops@latest login --key` in their own terminal and pastes it there. If a key shows up in the chat or in any output, tell them to revoke it in Settings > AI apps and make a new one.
 
 **One workspace per connection.** A drop is saved into the workspace the connection belongs to. `get_library` says which; name it in your answer when the person has more than one.
 
 ## 2. Pick the recipe
 
-Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. The CLI lines need mydrops 0.6.1 or later, which `npx -y mydrops@latest` runs. Fill in each `<...>` from what the person said or from an earlier step's answer. With the CLI, run each line as `npx -y mydrops@latest <line>`. The sections after this one say how to choose the category, project, tags and title, and how to write the text.
+Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. The CLI lines need mydrops 0.7.0 or later, which `npx -y mydrops@latest` runs. Fill in each `<...>` from what the person said or from an earlier step's answer. With the CLI, run each line as `npx -y mydrops@latest <line>`. The sections after this one say how to choose the category, project, tags and title, and how to write the text.
 
 **Save a link** ("save this to MyDrops", "put this in my Pricing project"):
 
@@ -52,7 +52,7 @@ If the save fails or times out, send the same call again with the same key: it c
 1. `save` `{"items": [{"url": "<the first link>", "idempotency_key": "<a new key for the first link>"}, {"url": "<the next link>", "idempotency_key": "<a new key for the next link>"}]}` (CLI: one `save <link> --idempotency-key <key> --json` per link). One item per link, up to 20 a call, each with its own key and the same `project` and `tags` when the person gave them.
 <!-- /recipe -->
 
-The answer has `saved`, `failed` and one result per item, in order. An item with `created: false` and `duplicate_of` was already in the library: MyDrops added the project and tags you sent to that drop (`applied`) and changed nothing else.
+The answer has `saved`, `failed` and one result per item, in order. An item with `created: false` and `duplicate_of` was already in the library: MyDrops added the project and tags you sent to that drop (`applied`) and changed nothing else. The drops one call makes share a `batch_id` (on each result's card), so mydrops-find's `saved-together` recipe lists them together later.
 
 **Save what you learned** (at the end of a task, when the person asked you to keep notes in MyDrops, or said yes to "Save what I learned to MyDrops?"):
 
@@ -148,13 +148,13 @@ When the answer has `created: false`, the link was already in the library: say s
 
 ## 8. If something fails
 
-- `insufficient_scope`: this connection can only read. Tell the person, and how to reconnect with write access: remove and add MyDrops again in their agent and allow it to add and edit; for the CLI, run `npx -y mydrops@latest login` again; for a key, make a new key with read and write in Settings > Agents.
+- `insufficient_scope`: this connection can only read. Tell the person, and how to reconnect with write access: remove and add MyDrops again in their agent and allow it to add and edit; for the CLI, run `npx -y mydrops@latest login` again; for a key, make a new key with read and write in Settings > AI apps.
 - `limit_reached` (CLI exit 3): a plan limit, such as the number of drops or the storage. Tell the person the error's message as it is, including where the workspace owner can upgrade. Never retry.
 - `file_too_large`: over the plan's file size. Say so; do not retry.
 - `invalid_request`: read `fix` (for a category, it lists the library's), correct the call and send it again.
 - `idempotency_conflict`: the key was already used for something else. Make a new key for this item.
 - `idempotency_in_progress` or `rate_limited`: wait a few seconds (or the seconds it gives), then retry once with the same key.
-- `key_limit_reached`: the key's own daily limit. It resets tomorrow, or the person can raise it in Settings > Agents.
+- `key_limit_reached`: the key's own daily limit. It resets tomorrow, or the person can raise it in Settings > AI apps.
 - `unauthorized`: the connection was revoked or expired. Ask the person to connect again as in section 1.
 
 ## 9. Next steps

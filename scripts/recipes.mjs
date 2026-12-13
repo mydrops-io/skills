@@ -8,7 +8,8 @@
 //   1. `list_drops` `{"saved_after": "<7 days ago, YYYY-MM-DD>"}` (CLI: `ls --after <7 days ago, YYYY-MM-DD> --json`)
 //   <!-- /recipe -->
 // Each step is a tool name and its input as JSON on one line. A value written "<...>" is filled in
-// by the agent (and by the test) from what the person said or an earlier step's answer.
+// by the agent (and by the test) from what the person said or an earlier step's answer. A step can
+// also read an MCP resource instead: "1. Read the resource `mydrops://resurface` (CLI: ...)".
 //
 //   node scripts/recipes.mjs           prints the recipes as JSON
 //   node scripts/recipes.mjs --write   rewrites recipes.json
@@ -20,6 +21,7 @@ const OPEN = /^<!-- recipe: ([a-z0-9-]+) -->\s*$/;
 const CLOSE = /^<!-- \/recipe -->\s*$/;
 const STEP = /`([a-z_]+)` `(\{.*?\})`/;
 const CLI = /\(CLI: `([^`]+)`/;
+const RESOURCE = /\bRead the resource `([a-z]+:\/\/[a-z0-9/-]+)`/;
 
 /** Each recipe in one SKILL.md's text, with what is wrong with it. */
 function parse(skill, text) {
@@ -37,6 +39,11 @@ function parse(skill, text) {
     if (!open) continue;
     if (CLOSE.test(line)) {
       open = null;
+      continue;
+    }
+    const resource = line.match(RESOURCE);
+    if (resource) {
+      open.steps.push({ resource: resource[1], cli: line.match(CLI)?.[1] ?? null });
       continue;
     }
     const step = line.match(STEP);
@@ -92,8 +99,11 @@ export function placeholders(value, out = []) {
 export const MYDROPS_TOOLS = [
   "search", "fetch", "list_drops", "related", "get_library", "save", "upload_file", "update_drops",
   "delete_drops", "manage_projects", "manage_categories", "list_colors", "create_color", "list_views",
-  "edit_drop", "history", "restore_revision", "get_profile", "digest",
+  "edit_drop", "history", "restore_revision", "get_profile", "digest", "get_context", "ask",
 ];
+
+/** The MyDrops MCP resources a step may read, as resources/list names them. */
+export const MYDROPS_RESOURCES = ["mydrops://resurface"];
 
 const lockText = (recipes) => `${JSON.stringify({ recipes }, null, 2)}\n`;
 
@@ -101,7 +111,7 @@ const lockText = (recipes) => `${JSON.stringify({ recipes }, null, 2)}\n`;
  * What is wrong with the recipes at dir, one line each. `tools` is the MyDrops tool names;
  * `lock` also checks that recipes.json matches the SKILL.md files.
  */
-export function recipeProblems(dir, { tools = MYDROPS_TOOLS, lock = false } = {}) {
+export function recipeProblems(dir, { tools = MYDROPS_TOOLS, resources = MYDROPS_RESOURCES, lock = false } = {}) {
   const { recipes, problems } = readAll(dir);
   const seen = new Map();
   for (const r of recipes) {
@@ -109,7 +119,9 @@ export function recipeProblems(dir, { tools = MYDROPS_TOOLS, lock = false } = {}
     seen.set(r.name, r.skill);
     if (!r.steps.length) problems.push(`${r.skill}/${r.name}: no steps`);
     r.steps.forEach((s, i) => {
-      if (!tools.includes(s.tool)) problems.push(`${r.skill}/${r.name} step ${i + 1}: no tool "${s.tool}"`);
+      if (s.resource !== undefined) {
+        if (!resources.includes(s.resource)) problems.push(`${r.skill}/${r.name} step ${i + 1}: no resource "${s.resource}"`);
+      } else if (!tools.includes(s.tool)) problems.push(`${r.skill}/${r.name} step ${i + 1}: no tool "${s.tool}"`);
     });
   }
   const file = path.join(dir, "recipes.json");

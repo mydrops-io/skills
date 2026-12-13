@@ -4,7 +4,7 @@ description: 'Tidy a MyDrops library: make, rename or delete projects and catego
 license: MIT
 metadata:
   author: mydrops
-  version: "0.3.1"
+  version: "0.4.0"
   homepage: https://mydrops.io
   source: https://github.com/mydrops-io/skills
 ---
@@ -26,7 +26,7 @@ The other MyDrops skills: `mydrops-find` finds and reads what is saved, `mydrops
 - run `npx -y mydrops@latest init` in their own terminal. It signs them in through the browser, installs these skills and adds the MyDrops MCP server to the agents it finds;
 - or add `https://mydrops.io/mcp` as an MCP server (a custom connector in ChatGPT or Claude) in their agent, and sign in when it asks, allowing it to add and edit.
 
-**Keys.** Never ask the person to paste an API key into the chat, never put a key on a command line, and never print one. MyDrops keys start with `mdk_`. Someone who prefers a key makes it in MyDrops under Settings > Agents, with read and write access, then sets it as `MYDROPS_API_KEY` in their own environment, or runs `npx -y mydrops@latest login --key` in their own terminal and pastes it there. If a key shows up in the chat or in any output, tell them to revoke it in Settings > Agents and make a new one.
+**Keys.** Never ask the person to paste an API key into the chat, never put a key on a command line, and never print one. MyDrops keys start with `mdk_`. Someone who prefers a key makes it in MyDrops under Settings > AI apps, with read and write access, then sets it as `MYDROPS_API_KEY` in their own environment, or runs `npx -y mydrops@latest login --key` in their own terminal and pastes it there. If a key shows up in the chat or in any output, tell them to revoke it in Settings > AI apps and make a new one.
 
 **One workspace per connection.** Every change lands in the workspace the connection belongs to. `get_library` says which; name it in the preview when the person has more than one.
 
@@ -89,7 +89,7 @@ In a few lines, with counts: "Moved 37 drops to Design. Added `figma` to 12. Mov
 
 ## 6. If something fails
 
-- `insufficient_scope`: this connection can only read. Tell the person, and how to reconnect with write access: remove and add MyDrops again in their agent and allow it to add and edit; for the CLI, run `npx -y mydrops@latest login` again; for a key, make a new key with read and write in Settings > Agents.
+- `insufficient_scope`: this connection can only read. Tell the person, and how to reconnect with write access: remove and add MyDrops again in their agent and allow it to add and edit; for the CLI, run `npx -y mydrops@latest login` again; for a key, make a new key with read and write in Settings > AI apps.
 - `limit_reached` (CLI exit 3): a plan limit. Tell the person the error's message as it is, including where the workspace owner can upgrade. Never retry.
 - `conflict`: two changes crossed, or the name is taken. Read the projects or categories again; the one the person wants may already exist.
 - `not_found`: that drop, project or category is not in this workspace. Read again before you go on.

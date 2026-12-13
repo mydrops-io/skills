@@ -8,7 +8,7 @@ Paste the block below into your repository's `AGENTS.md` (Codex, Cursor, Gemini 
 We keep what agents learn about this repository in MyDrops, in the project `<project>`, so the next
 agent and the people on the team can find it.
 
-- Before a task, search MyDrops for its subject with the `mydrops-find` skill, and read what is there.
+- Before a task, start with the `mydrops-find` skill's "start" recipe (`get_context` with the task), and read what is there.
 - After a task, if you learned something the next agent would need (a decision and why, the cause of
   a bug that wasn't obvious, a command that works, a trap), save it with the `mydrops-save` skill's
   "save what you learned" recipe, in the project `<project>`. If a drop on that subject is already
@@ -19,7 +19,7 @@ agent and the people on the team can find it.
 
 ## What the agent does with it
 
-- **Before a task:** the find recipe in `mydrops-find`: `get_library`, then `search` with the subject's words, then `fetch` the best matches.
+- **Before a task:** the start recipe in `mydrops-find`: one `get_context` call with the task (the person's profile, their skills and instructions, and the drops on the subject, their own writing first), then `fetch` the ones the task needs in full.
 - **After a task:** the write-back recipe in `mydrops-save`: search first, then `save` one note with a title someone would search for, tagged with the subject and the kind of thing (decision, how-to, trap), then search again to check it comes first.
 - **When the note is already there:** `mydrops-sync` reads it, changes it and pushes it back with the revision it read, so the drop keeps one history instead of becoming two drops, and a change another agent made meanwhile is merged, not overwritten.
 

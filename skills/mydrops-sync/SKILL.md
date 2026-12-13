@@ -4,7 +4,7 @@ description: 'Change a drop that is already in MyDrops and push the change back,
 license: MIT
 metadata:
   author: mydrops
-  version: "0.3.1"
+  version: "0.4.0"
   homepage: https://mydrops.io
   source: https://github.com/mydrops-io/skills
 ---
@@ -27,7 +27,7 @@ The other MyDrops skills: `mydrops-find` finds and reads what is saved, `mydrops
 
 ## 2. Pick the recipe
 
-Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. The CLI lines need mydrops 0.6.1 or later, which `npx -y mydrops@latest` runs. Fill in each `<...>` from what the person said or from an earlier step's answer.
+Each recipe is the exact calls to make, in order. MyDrops runs every one of them in its tests before each release. The CLI lines need mydrops 0.7.0 or later, which `npx -y mydrops@latest` runs. Fill in each `<...>` from what the person said or from an earlier step's answer.
 
 **Use the person's skills and instructions** ("use my release-notes skill", "follow my instructions in MyDrops", at the start of a task). An instruction is what the person wants every time; a skill is a how-to for one kind of task:
 

@@ -63,7 +63,7 @@ With the CLI, `mydrops pull <id> <file>` writes a drop to a file and `mydrops pu
 A MyDrops account, and one of:
 
 - the MyDrops MCP server, `https://mydrops.io/mcp`, connected in your agent with permission to add and edit;
-- or the `mydrops` CLI, 0.6.1 or later, signed in with `npx -y mydrops@latest init`.
+- or the `mydrops` CLI, 0.7.0 or later, signed in with `npx -y mydrops@latest init`.
 
 If your connection can only read, the skill tells you and says how to reconnect with write access.
 

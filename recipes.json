@@ -5,14 +5,38 @@
       "name": "start",
       "steps": [
         {
-          "tool": "get_profile",
-          "args": {},
-          "cli": "profile --json"
+          "tool": "get_context",
+          "args": {
+            "task": "<the task in the person's words>"
+          },
+          "cli": "context \"<the task in the person's words>\" --json"
         },
         {
-          "tool": "get_library",
-          "args": {},
-          "cli": "library --json"
+          "tool": "fetch",
+          "args": {
+            "id": "<id of a drop from get_context the task needs in full>"
+          },
+          "cli": "get <id of a drop from get_context the task needs in full> --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "answer",
+      "steps": [
+        {
+          "tool": "ask",
+          "args": {
+            "question": "<the person's question, in their words>"
+          },
+          "cli": "ask \"<the person's question, in their words>\" --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the passage's drop>"
+          },
+          "cli": "get <id of the passage's drop> --json"
         }
       ]
     },
@@ -20,11 +44,6 @@
       "skill": "mydrops-find",
       "name": "find",
       "steps": [
-        {
-          "tool": "get_library",
-          "args": {},
-          "cli": "library --json"
-        },
         {
           "tool": "search",
           "args": {
@@ -39,6 +58,73 @@
             "id": "<id of the best result>"
           },
           "cli": "get <id of the best result> --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "find-picture",
+      "steps": [
+        {
+          "tool": "search",
+          "args": {
+            "query": "<what the picture shows, in words>",
+            "where": "visual",
+            "limit": 10
+          },
+          "cli": "search \"<what the picture shows, in words>\" --visual --limit 10 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "bring-back",
+      "steps": [
+        {
+          "resource": "mydrops://resurface",
+          "cli": "resurface --json"
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<the drop id in a pick's link>"
+          },
+          "cli": "get <the drop id in a pick's link> --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "couldnt-read",
+      "steps": [
+        {
+          "tool": "list_drops",
+          "args": {
+            "read_status": "<failed, paywalled or partial>",
+            "limit": 50
+          },
+          "cli": "ls --read-status <failed, paywalled or partial> --limit 50 --json"
+        }
+      ]
+    },
+    {
+      "skill": "mydrops-find",
+      "name": "saved-together",
+      "steps": [
+        {
+          "tool": "fetch",
+          "args": {
+            "id": "<id of the drop>"
+          },
+          "cli": "get <id of the drop> --json"
+        },
+        {
+          "tool": "list_drops",
+          "args": {
+            "batch_id": "<metadata.batch_id from the fetch>",
+            "limit": 50
+          },
+          "cli": "ls --batch <metadata.batch_id from the fetch> --limit 50 --json"
         }
       ]
     },

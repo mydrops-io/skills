@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (11/12/2026)
+
+- `mydrops-find` starts a task with one `get_context` call (recipe "start"): the profile, the person's skills and instructions, and the drops that bear on the task, their own writing, favourites and pinned drops first, each with why. It replaces the `get_profile` and `get_library` cold start; `get_library` is called only to filter or save. The profile can't be written by an agent: a draft is a hint, and the person confirms it in Settings > AI apps.
+- New recipes in `mydrops-find`: "answer" (`ask`: the passages that answer a question, with links, for the agent to answer from), "find-picture" (`search` with `where: "visual"`: what saved pictures show), "bring-back" (the `mydrops://resurface` resource, or `mydrops resurface`: an old save worth seeing again today), "couldnt-read" (`list_drops` by `read_status`) and "saved-together" (`list_drops` by `batch_id`).
+- A recipe step can read an MCP resource ("Read the resource `mydrops://resurface`"); the check knows the resources MyDrops serves.
+- `thumbnail_url` (a drop's picture) and `download_url` are signed links that expire: shown, never kept.
+- Settings > Agents is now Settings > AI apps. Every recipe's CLI lines need mydrops 0.7.0 or later (`context`, `ask`, `resurface`, `--visual`, `--read-status`, `--batch`).
+
 ## 0.3.1 (10/12/2026)
 
 - `mydrops-find` starts with `get_profile`: who the person is, their projects, the last four weeks' themes, their tools, languages and taste, in one call (recipe "start"). A draft profile is a hint, never stated as fact.

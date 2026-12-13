@@ -49,6 +49,15 @@ describe("extractRecipes", () => {
     ]);
   });
 
+  it("reads a step that reads an MCP resource: its address and the CLI line, no tool", () => {
+    const text = "<!-- recipe: bring-back -->\n1. Read the resource `mydrops://resurface` (CLI: `resurface --json`): the picks.\n2. `fetch` `{\"id\": \"<id of a pick>\"}`\n<!-- /recipe -->\n";
+    const dir = repo({ "skills/mydrops-find/SKILL.md": text });
+    assert.deepEqual(extractRecipes(dir)[0].steps, [
+      { resource: "mydrops://resurface", cli: "resurface --json" },
+      { tool: "fetch", args: { id: "<id of a pick>" }, cli: null },
+    ]);
+  });
+
   it("reads recipes from every skill, sorted by skill then by place in the file", () => {
     const save = "<!-- recipe: save -->\n1. `save` `{\"url\": \"<the link>\"}`\n<!-- /recipe -->\n<!-- recipe: write-back -->\n1. `save` `{\"text\": \"<what was learned>\"}`\n<!-- /recipe -->\n";
     const dir = repo({ "skills/mydrops-save/SKILL.md": save, "skills/mydrops-find/SKILL.md": FIND });
@@ -84,6 +93,11 @@ describe("recipeProblems", () => {
   it("names a tool MyDrops does not have", () => {
     const dir = repo({ "skills/mydrops-find/SKILL.md": "<!-- recipe: find -->\n1. `find_by_url` `{}`\n<!-- /recipe -->\n" });
     assert.match(recipeProblems(dir, { tools: TOOLS }).join("\n"), /mydrops-find\/find step 1: no tool "find_by_url"/);
+  });
+
+  it("names a resource MyDrops does not serve", () => {
+    const dir = repo({ "skills/mydrops-find/SKILL.md": "<!-- recipe: find -->\n1. Read the resource `mydrops://everything`\n<!-- /recipe -->\n" });
+    assert.match(recipeProblems(dir, { tools: TOOLS }).join("\n"), /mydrops-find\/find step 1: no resource "mydrops:\/\/everything"/);
   });
 
   it("refuses an empty recipe, an unclosed one and a name used twice", () => {

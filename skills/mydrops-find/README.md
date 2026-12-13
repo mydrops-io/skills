@@ -24,11 +24,19 @@ Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.
 
 ### start
 
-"Start here", the first call in a conversation: who you are, the projects you save into, what you saved in each of the last four weeks, your tools, languages and taste, then the library's categories and projects. A draft profile is used as a hint, never stated as fact.
+"Start here", the first call for a task: in one call, your profile, your own skills and instructions for AI apps, and the drops that bear on the task, your own writing, favourites and pinned drops first. A draft profile is used as a hint, never stated as fact.
+
+### answer
+
+"What did we decide about...": the passages in your library that answer the question, best first, each with its link. The agent writes the answer from them.
 
 ### find
 
-"What did I save about...": reads the library's categories and projects, searches with your key words (other words if it misses), then reads the best matches in full.
+"Find that post I saved": searches with your key words (other words if it misses), then reads the best matches in full.
+
+### find-picture
+
+"That screenshot of a whiteboard": searches only what your saved pictures show (a link's preview picture, an image), described in words.
 
 ### look-back
 
@@ -41,6 +49,18 @@ Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.
 ### related
 
 "What else did I save like this?": the drops nearest in meaning to one drop. If MyDrops hasn't read that drop yet, it searches by its title instead.
+
+### bring-back
+
+An old save worth seeing again today (never opened, a year ago this week, like something just saved), mentioned once when it fits what you are doing.
+
+### couldnt-read
+
+"Which saves are broken?": the drops MyDrops could only read in part, saw only the start of, or couldn't read at all.
+
+### saved-together
+
+"Everything I sent with it": the other drops that came in the same save, message or email, in the order they came.
 
 ## Install
 
@@ -59,7 +79,7 @@ npx -y mydrops@latest init
 A MyDrops account, and one of:
 
 - the MyDrops MCP server, `https://mydrops.io/mcp`, connected in your agent;
-- or the `mydrops` CLI, 0.6.1 or later, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
+- or the `mydrops` CLI, 0.7.0 or later, signed in with `npx -y mydrops@latest init`. The skill runs it with `npx`, so there is nothing else to install.
 
 A read-only connection is enough for this skill.
 
