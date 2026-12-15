@@ -8,7 +8,13 @@ Paste the block below into your repository's `AGENTS.md` (Codex, Cursor, Gemini 
 We keep what agents learn about this repository in MyDrops, in the project `<project>`, so the next
 agent and the people on the team can find it.
 
-- Before a task, start with the `mydrops-find` skill's "start" recipe (`get_context` with the task), and read what is there.
+- At the start of a task, use `mydrops-find` to call `get_context` once. For a question, use `ask`
+  for passages. Check `read_status` and `capture_quality`. Use `fetch` to verify each important
+  source and cite its link. A title alone cannot confirm the contents. Verify any `shared_topic`
+  connection separately. A quote cannot confirm a booking.
+- If part of the answer is missing, retry once with shorter terms or `list_drops` by category
+  or tag. Keep the requested filters. Use `get_library` to resolve names before filtering or
+  saving. Say what you couldn't verify. A missed search cannot prove that something is absent.
 - After a task, if you learned something the next agent would need (a decision and why, the cause of
   a bug that wasn't obvious, a command that works, a trap), save it with the `mydrops-save` skill's
   "save what you learned" recipe, in the project `<project>`. If a drop on that subject is already

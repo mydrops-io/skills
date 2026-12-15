@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 (15/12/2026)
+
+- `mydrops-find` checks how much of each source MyDrops could read. It verifies possible connections before using them in an answer. If a detail is missing, it tries one more search with your filters, then tells you what it couldn't verify.
+- The [project instructions](docs/agents-md-snippet.md) now include the same source checks and one follow-up search.
+
 ## 0.4.0 (11/12/2026)
 
 - `mydrops-find` starts a task with one `get_context` call (recipe "start"): the profile, the person's skills and instructions, and the drops that bear on the task, their own writing, favourites and pinned drops first, each with why. It replaces the `get_profile` and `get_library` cold start; `get_library` is called only to filter or save. The profile can't be written by an agent: a draft is a hint, and the person confirms it in Settings > AI apps.

@@ -1,11 +1,11 @@
 # mydrops-find
 
-Ask your agent about something you saved in MyDrops. It searches your library, reads the drops that match and answers from what they say, with a link to each one.
+Ask your agent about something you saved in MyDrops. It searches your library and answers from the sources it can read.
 
 - It searches by what is inside a drop: the title, the text, your notes, the words in a screenshot, the pages of a PDF.
 - It narrows the search the way you put it: a category, a project, a tag, pictures or files, "last month".
-- It reads the best matches in full before it answers, and links every drop it used.
-- When nothing matches, it says so and tells you what it searched.
+- It checks the sources behind important details and links the drops it used. If a page couldn't be read, a title alone can't confirm what it says.
+- If part of your question is unanswered, it tries once more with shorter terms or a category or tag, then tells you what it couldn't verify.
 
 It only reads. It never adds, moves or deletes anything.
 
@@ -28,11 +28,11 @@ Each recipe is the exact calls the skill makes, written out in [SKILL.md](SKILL.
 
 ### answer
 
-"What did we decide about...": the passages in your library that answer the question, best first, each with its link. The agent writes the answer from them.
+Ask "What did we decide about the trip?" The agent looks for relevant passages, checks the sources and links each one. For example, it can tell you which flight you booked and point to a hotel quote without assuming the room is booked.
 
 ### find
 
-"Find that post I saved": searches with your key words (other words if it misses), then reads the best matches in full.
+Ask "Find that post I saved." Your agent searches with your keywords, checks the likely matches and links to the post if it finds it.
 
 ### find-picture
 
